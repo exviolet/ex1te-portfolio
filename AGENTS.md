@@ -37,7 +37,7 @@ Do not reassemble every section into one long homepage.
 `docs/design/reference-board.md` is the single source of visual direction. Read it before changing any markup or CSS. In short:
 
 - **Identity first.** Name, role, portrait come before any proof architecture. Do not open the homepage with a positioning slogan.
-- **Dark by default**, light via an explicit theme toggle. Near-black field, quiet lines, one accent colour.
+- **Light by default**, dark via the theme toggle. Respect the visitor's saved theme. Quiet lines and one accent colour in each palette.
 - **Rounded geometry.** `--radius-surface` on panels and media, `--radius-pill` on buttons, tags, and navigation.
 - **Monospace for utility only** — navigation, metadata, labels. Body copy stays in the body face.
 - **Projects are an index: rail + panel.** Zero-JS radio switching. This was once framed as the site's "one playful mechanism" borrowed from herdr/niri/tmux; the author rejected that framing on 2026-08-26 because a visitor reads it as a tab interface and the metaphor is never communicated. The site's playful mechanism is the identity portrait, which assembles into a real photograph of the author on pointer (viewport entry on touch). Decided 2026-08-26. Do not add a second one.

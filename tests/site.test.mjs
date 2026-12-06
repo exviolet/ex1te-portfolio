@@ -106,9 +106,10 @@ test('the rejected visual direction stays gone', async () => {
   assert.doesNotMatch(css, /Plex Sans Condensed/i, 'condensed display face');
 });
 
-test('the site is dark by default and offers a theme toggle', async () => {
+test('the site is light by default and offers a theme toggle', async () => {
   const html = await built('/');
-  assert.match(html, /<html[^>]+data-theme="dark"/);
+  assert.match(html, /<html[^>]+data-theme="light"/);
+  assert.match(html, /<meta name="theme-color" content="#fbfbfa"/);
   assert.match(html, /data-theme-toggle/);
 
   const css = await builtCss();

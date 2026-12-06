@@ -1,6 +1,6 @@
 /* Visual direction: docs/design/reference-board.md
-   Dark is the base. Light is an explicit opt-in via [data-theme="light"].
-   Never define a colour only inside the light block. */
+   BaseLayout sets data-theme="light" for first visits.
+   Dark values form the base palette and the light selector overrides them. */
 
 :root {
   color-scheme: dark;

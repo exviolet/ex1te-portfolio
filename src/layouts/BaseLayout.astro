@@ -15,22 +15,19 @@ const { title, description, routeClass = '', ogImage } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* The browser bar follows the site's theme, not the OS: the site opens dark
-        whatever the phone is set to. The script below and ThemeToggle keep it
-        in step with a stored or toggled light theme. Values are --color-bg. */}
-    <meta name="theme-color" content="#0e0e10" data-light="#fbfbfa" data-dark="#0e0e10" />
-    {/* Runs before first paint so a stored light theme never flashes dark. */}
+    {/* Values match --color-bg. The inline script restores the visitor's choice before first paint. */}
+    <meta name="theme-color" content="#fbfbfa" data-light="#fbfbfa" data-dark="#0e0e10" />
     <script is:inline>
       try {
         const stored = localStorage.getItem('ex1te-theme');
-        if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
-        if (stored === 'light') {
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.dataset.theme = stored;
           const bar = document.querySelector('meta[name="theme-color"]');
-          bar.content = bar.dataset.light;
+          bar.content = bar.dataset[stored];
         }
       } catch {}
       // Marks that motion will run, so the reveal styles never hide content
