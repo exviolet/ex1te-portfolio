@@ -32,7 +32,6 @@
   align-items: center;
   margin-top: 2.5rem;
 }
-.identity h1 { display: grid; }
 .identity h1 .accent { color: var(--color-accent); }
 .identity-role {
   margin: 1.25rem 0 1.35rem;
@@ -45,13 +44,7 @@
 .identity-description { max-width: 54ch; color: var(--color-body); font-size: 1.1rem; }
 .identity-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
 
-.identity-facts {
-  display: grid;
-  gap: 0.4rem;
-  margin-top: 2.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-line);
-}
+.identity-facts { display: grid; gap: 0.4rem; margin-top: var(--space-md); }
 .identity-facts > div { display: flex; gap: 1rem; font-family: var(--font-utility); font-size: 0.74rem; }
 .identity-facts dt { flex: 0 0 72px; color: var(--color-muted); }
 .identity-facts dd { margin: 0; color: var(--color-body); }
@@ -82,9 +75,7 @@
 
 @media (max-width: 900px) {
   .identity-body { grid-template-columns: 1fr; align-items: start; }
-  /* Fills the column instead of sitting as a thumbnail with dead space
-     beside it — the board calls the portrait an equal object, not an avatar. */
-  .identity-body .portrait { max-width: 420px; }
+  .identity-profile { max-width: 420px; }
 }
 @media (max-width: 620px) {
   .route-home main > section { padding-bottom: var(--space-2xl); }
@@ -94,8 +85,9 @@
      identity still gets the most, stack still sits close under experience. */
   .route-home .identity { padding-bottom: var(--space-3xl); }
   .route-home .experience-section { padding-bottom: var(--space-xl); }
+  .identity h1 { font-size: min(13.1vw, 3rem); }
   .identity-description { font-size: 1rem; }
   .identity-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .identity-actions .pill { justify-content: center; }
-  .identity-body .portrait { max-width: none; }
+  .identity-profile { max-width: none; }
 }

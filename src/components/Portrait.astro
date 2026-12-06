@@ -8,8 +8,7 @@ interface Props { mode?: 'portrait' | 'avatar'; eager?: boolean; reveal?: boolea
 const { mode = 'portrait', eager = false, reveal = false } = Astro.props;
 const source = mode === 'avatar' ? avatar : portrait;
 
-/* The photo is painted as a background on script-built cells, never as an <img>,
-   so nothing extra is requested until the reveal actually runs. */
+/* The script-built cells paint the photo in slices and request it when the reveal starts. */
 const photoAsset = reveal ? await getImage({ src: photo, width: 900, height: 900, format: 'webp' }) : null;
 ---
 

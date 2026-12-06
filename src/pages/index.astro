@@ -33,12 +33,14 @@ const [firstName, lastName] = site.name.split(' ');
             <MagneticAction><a class="pill pill-accent pill-sheen" href="/contact"><Icon name="send-mail" size={15} />Связаться</a></MagneticAction>
             <MagneticAction><a class="pill" href="/work">Работы<Icon name="arrow-right" size={15} /></a></MagneticAction>
           </div>
+        </div>
+        <div class="identity-profile">
+          <Portrait eager={true} reveal={true} />
           <dl class="identity-facts">
             <div><dt>Статус</dt><dd class="open">{site.availability}</dd></div>
             <div><dt>Формат</dt><dd>{site.workFormats}</dd></div>
           </dl>
         </div>
-        <Portrait eager={true} reveal={true} />
       </div>
     </section>
 
